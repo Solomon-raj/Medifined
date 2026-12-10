@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#d8f0f2">
+  <title>Medifined</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/mobile-app.css') }}?v=20">
+  <script src="{{ url_for('static', filename='js/app.js') }}?v=20" defer></script>
+</head>
+<body>
+  <main class="phone-app">
+    <section id="login-screen" class="screen login-screen" aria-labelledby="login-title">
+      <div class="login-brand"><img src="{{ url_for('static', filename='medifined-logo.png') }}?v=2" alt="Medifined"></div>
+      <form id="login-form" class="login-card">
+        <h1 id="login-title">LOGIN</h1>
+        <label for="login-email">E-mail:</label>
+        <input id="login-email" name="email" type="email" placeholder="Enter your Email id" autocomplete="username" required>
+        <label for="login-password">Password:</label>
+        <div class="password-wrap">
+          <input id="login-password" name="password" type="password" placeholder="Enter your password" autocomplete="current-password" required>
+          <button id="toggle-password" class="eye-button" type="button" aria-label="Show password">◉</button>
+        </div>
+        <button class="action-button login-submit" type="submit">Log in</button>
+        <p class="create-account">Don’t have an account? <button id="create-account-button" type="button">Create now</button></p>
+        <p id="login-message" class="login-message" role="status" aria-live="polite">Demo login only. Any email and password will open the sample home screen.</p>
+      </form>
+    </section>
+
+    <section id="home-screen" class="screen home-screen" aria-labelledby="home-title" hidden>
+      <header class="home-header">
+        <img src="{{ url_for('static', filename='medifined-logo.png') }}?v=2" alt="Medifined logo">
+        <p>YOUR HEALTH, MADE EASIER</p>
+        <h1 id="home-title">Welcome to Medifined</h1>
+        <span>Choose a service to get started</span>
+      </header>
+      <div class="home-options" aria-label="Medifined services">
+        <button class="home-option" type="button" data-flow="appointments"><span class="option-icon" aria-hidden="true">▦</span><span>Book an<br>appointment</span></button>
+        <button class="home-option" type="button" data-flow="records"><span class="option-icon" aria-hidden="true">▤</span><span>Prescriptions<br>&amp; Reports</span></button>
+        <button class="home-option" type="button" data-flow="medicine"><span class="option-icon" aria-hidden="true">🛒</span><span>Order<br>Medicine</span></button>
+        <button class="home-option" type="button" data-flow="labs"><span class="option-icon" aria-hidden="true">⚗</span><span>Book a Lab<br>slot</span></button>
+      </div>
+      <button class="wellness-option" type="button" data-flow="wellness">Skincare &amp; Fitness</button>
+      <footer class="home-footer">
+        <span>Contact us: +91 1234567891</span>
+        <span>Website: www.medifined.com</span>
+        <span>E-mail: medifined@gmail.com</span>
+        <small>Demo app · fictional information only</small>
+      </footer>
+    </section>
+
+    <section id="department-screen" class="screen workflow-screen" aria-labelledby="department-title" hidden>
+      <header class="workflow-header">
+        <button id="department-back" class="back-button" type="button" aria-label="Back to home">←</button>
+        <h1 id="department-title">Select Department</h1>
+      </header>
+      <div class="department-list" aria-label="Medical departments">
+        <button class="department-button" type="button" data-specialty="General Medicine">General Medicine</button>
+        <button class="department-button" type="button" data-specialty="Paediatrics">Paediatrics</button>
+        <button class="department-button" type="button" data-specialty="Emergency / critical care">Emergency / critical care</button>
+        <button class="department-button" type="button" data-specialty="Dermatology">Dermatology</button>
+        <button class="department-button" type="button" data-specialty="Ophthalmology">Ophthalmology</button>
+        <button class="department-button" type="button" data-specialty="Cardiology">Cardiology</button>
+        <button class="department-button" type="button" data-specialty="Orthopaedics">Orthopaedics</button>
+        <button class="department-button" type="button" data-specialty="Psychiatry">Psychiatry</button>
+      </div>
+      <p id="department-message" class="workflow-message" role="status" aria-live="polite"></p>
+    </section>
+
+    <section id="records-screen" class="screen workflow-screen records-screen" aria-labelledby="records-title" hidden>
+      <header class="workflow-header">
+        <button id="records-back" class="back-button" type="button" aria-label="Back to home">←</button>
+        <h1 id="records-title">Prescriptions &amp; Reports</h1>
+      </header>
+      <p class="records-intro">Your health documents, organized in one place.</p>
+      <div class="records-filter" role="tablist" aria-label="Medical record type">
+        <button type="button" class="records-filter-button active" data-record-filter="prescription" role="tab" aria-selected="true">Prescriptions</button>
+        <button type="button" class="records-filter-button" data-record-filter="report" role="tab" aria-selected="false">Reports</button>
+      </div>
+      <p id="records-status" class="records-status" role="status" aria-live="polite">Loading your records…</p>
+      <div id="records-list" class="records-list"></div>
+      <p class="records-demo-note">Demo files only. Added files are stored in this browser under the selected doctor. Do not add real patient records.</p>
+      <input id="prescription-file-input" class="visually-hidden" type="file" accept=".pdf,.png,.jpg,.jpeg,application/pdf,image/png,image/jpeg">
+    </section>
+
+    <section id="labs-screen" class="screen workflow-screen service-screen" aria-labelledby="labs-title" hidden>
+      <header class="workflow-header">
+        <button id="labs-back" class="back-button" type="button" aria-label="Back to home">←</button>
+        <h1 id="labs-title">Book a Lab Slot</h1>
+      </header>
+      <p class="service-intro">Bidar directory details with sample booking times.</p>
+      <label class="service-search" for="lab-search"><span aria-hidden="true">⌕</span><input id="lab-search" type="search" placeholder="Search lab or area"></label>
+      <p id="labs-status" class="records-status" role="status" aria-live="polite">Loading nearby labs…</p>
+      <div id="labs-list" class="service-list"></div>
+      <p class="records-demo-note">Clinic names, addresses, hours, and phone numbers are from your supplied directory PDF. Demo slot times are not confirmed by labs; call to verify.</p>
+    </section>
+
+    <section id="lab-booking-screen" class="screen workflow-screen slot-screen lab-booking-screen" aria-labelledby="lab-booking-title" hidden>
+      <header class="workflow-header">
+        <button id="lab-booking-back" class="back-button" type="button" aria-label="Back to laboratories">←</button>
+        <h1 id="lab-booking-title">Book a lab slot</h1>
+      </header>
+      <div class="booking-progress lab-booking-progress" aria-label="Lab booking steps">
+        <span class="booking-progress-step active"><span>1</span> Lab</span><i aria-hidden="true"></i>
+        <span id="lab-progress-test" class="booking-progress-step"><span>2</span> Test</span><i aria-hidden="true"></i>
+        <span id="lab-progress-time" class="booking-progress-step"><span>3</span> Date &amp; time</span><i aria-hidden="true"></i>
+        <span id="lab-progress-confirm" class="booking-progress-step"><span>4</span> Confirm</span>
+      </div>
+      <div id="lab-appointment-selection">
+        <article id="selected-lab-summary" class="slot-doctor-summary"></article>
+        <div class="availability-note"><span aria-hidden="true">i</span><p>Choose a demo test type. The lab directory does not confirm test availability or appointment times; contact the facility before visiting.</p></div>
+        <h2 class="slot-section-title">Choose a test type</h2>
+        <div id="lab-test-options" class="selection-options lab-test-options" role="group" aria-label="Demo laboratory test types"></div>
+        <div id="lab-date-section" hidden>
+          <h2 class="slot-section-title lab-date-heading">Choose a date</h2>
+          <div id="lab-date-options" class="selection-options date-options" role="group" aria-label="Lab appointment dates"></div>
+        </div>
+        <div id="lab-time-section" hidden>
+          <div class="time-section-heading">
+            <div><h2 class="slot-section-title">Available times</h2><p>Sample times for this demo</p></div>
+            <span id="lab-selected-date-caption"></span>
+          </div>
+          <div id="lab-time-options" class="selection-options time-options" role="group" aria-label="Lab appointment times"></div>
+        </div>
+        <p id="lab-booking-status" class="slot-status" role="status" aria-live="polite">Select a test type to continue.</p>
+        <button id="confirm-lab-booking" class="confirm-appointment-button" type="button" disabled>Confirm lab booking</button>
+      </div>
+      <article id="lab-booking-confirmation" class="booking-confirmation" hidden>
+        <div class="confirmation-check" aria-hidden="true">✓</div>
+        <p class="confirmation-eyebrow">DEMO BOOKING</p>
+        <h2>Lab slot confirmed</h2>
+        <p class="confirmation-copy">This sample booking is recorded for your demo only.</p>
+        <dl id="lab-confirmation-details" class="confirmation-details"></dl>
+        <button id="lab-confirmation-back" class="confirm-appointment-button" type="button">Back to laboratories</button>
+      </article>
+    </section>
+
+    <section id="medicine-screen" class="screen workflow-screen service-screen" aria-labelledby="medicine-title" hidden>
+      <header class="workflow-header">
+        <button id="medicine-back" class="back-button" type="button" aria-label="Back to home">←</button>
+        <h1 id="medicine-title">Order Medicine</h1>
+      </header>
+      <p class="service-intro">Browse common non-prescription medicine references.</p>
+      <label class="service-search" for="medicine-search"><span aria-hidden="true">⌕</span><input id="medicine-search" type="search" placeholder="Search medicines or stores"></label>
+      <p id="medicine-status" class="records-status" role="status" aria-live="polite">Loading demo products…</p>
+      <div id="medicine-list" class="service-list"></div>
+      <p class="records-demo-note">Medicine names and example brands are from your supplied reference PDF. Stores, stock, prices, and orders are demo data only; no payment or delivery is performed.</p>
+    </section>
+
+    <section id="doctor-screen" class="screen workflow-screen doctor-screen" aria-labelledby="doctor-screen-title" hidden>
+      <header class="workflow-header">
+        <button id="doctor-back" class="back-button" type="button" aria-label="Back to departments">←</button>
+        <h1 id="doctor-screen-title">Connect General Physician</h1>
+      </header>
+      <label class="doctor-search-field" for="doctor-search"><span class="search-icon" aria-hidden="true">⌕</span><input id="doctor-search" type="search" placeholder="Search by doctor or clinic"></label>
+      <label class="doctor-sort-field" for="doctor-sort">Order listings
+        <select id="doctor-sort">
+          <option value="distance">Distance from GNDEC</option>
+          <option value="directory">Directory order</option>
+          <option value="name">Doctor name</option>
+        </select>
+      </label>
+      <p id="doctor-list-status" class="doctor-list-status" role="status" aria-live="polite">Loading doctor profiles…</p>
+      <div id="doctor-results" class="doctor-results" aria-live="polite"></div>
+    </section>
+
+    <section id="slot-screen" class="screen workflow-screen slot-screen" aria-labelledby="slot-screen-title" hidden>
+      <header class="workflow-header">
+        <button id="slot-back" class="back-button" type="button" aria-label="Back to doctors">←</button>
+        <h1 id="slot-screen-title">Choose an appointment</h1>
+      </header>
+      <div class="booking-progress" aria-label="Booking progress">
+        <span class="booking-progress-step active"><span>1</span> Date &amp; time</span>
+        <i aria-hidden="true"></i>
+        <span id="booking-progress-confirm" class="booking-progress-step"><span>2</span> Confirmation</span>
+      </div>
+      <div id="appointment-selection">
+        <article id="slot-doctor-summary" class="slot-doctor-summary"></article>
+        <div class="availability-note"><span aria-hidden="true">i</span><p>Choose a sample time to preview the booking flow. The clinic has not confirmed these times.</p></div>
+        <h2 class="slot-section-title">Choose a date</h2>
+        <div id="slot-date-options" class="selection-options date-options" role="group" aria-label="Appointment dates"></div>
+        <div class="time-section-heading">
+          <div><h2 class="slot-section-title">Available times</h2><p>Select one appointment time</p></div>
+          <span id="selected-date-caption"></span>
+        </div>
+        <div id="slot-time-options" class="selection-options time-options" role="group" aria-label="Appointment times"></div>
+        <p id="slot-status" class="slot-status" role="status" aria-live="polite">Select a date and time to continue.</p>
+        <button id="confirm-appointment" class="confirm-appointment-button" type="button" disabled>Confirm booking</button>
+      </div>
+      <article id="booking-confirmation" class="booking-confirmation" hidden>
+        <div class="confirmation-check" aria-hidden="true">✓</div>
+        <p class="confirmation-eyebrow">BOOKING PREVIEW</p>
+        <h2>Slot Confirmed</h2>
+        <p class="confirmation-copy">Your appointment details are below.</p>
+        <dl id="confirmation-details" class="confirmation-details"></dl>
+        <button id="confirmation-back-to-home" class="confirm-appointment-button" type="button">Back to home</button>
+      </article>
+    </section>
+  </main>
+</body>
+</html>

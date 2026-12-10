@@ -1,0 +1,34 @@
+{
+  "dataset": "Medifined synthetic demo records",
+  "purpose": "UI, database schema, upload, preview, OCR and download workflow testing only",
+  "clinical_use": false,
+  "privacy": "No real patient/provider identities or real clinical data included",
+  "departments": [
+    "General Medicine",
+    "Paediatrics",
+    "Emergency / Critical Care",
+    "Dermatology",
+    "Ophthalmology",
+    "Cardiology",
+    "Orthopaedics",
+    "Psychiatry"
+  ],
+  "prescription_images": [
+    "demo_prescription_01_general_medicine.png",
+    "demo_prescription_02_paediatrics.png",
+    "demo_prescription_03_dermatology.png",
+    "demo_prescription_04_ophthalmology.png",
+    "demo_prescription_05_cardiology.png"
+  ],
+  "department_report_pdfs": [
+    "demo_report_general_medicine.pdf",
+    "demo_report_paediatrics.pdf",
+    "demo_report_emergency_critical_care.pdf",
+    "demo_report_dermatology.pdf",
+    "demo_report_ophthalmology.pdf",
+    "demo_report_cardiology.pdf",
+    "demo_report_orthopaedics.pdf",
+    "demo_report_psychiatry.pdf"
+  ],
+  "note": "The five prescription images are synthetic doctor-linked mockups and intentionally contain no medication order, diagnosis, dosage, or treatment instruction. One non-clinical report template is provided for each department."
+}

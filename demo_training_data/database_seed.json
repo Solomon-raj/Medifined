@@ -1,0 +1,143 @@
+{
+  "dataset": "Medifined synthetic demo records",
+  "clinical_use": false,
+  "prescriptions": [
+    {
+      "id": "MF-RX-001",
+      "doctor_id": "demo-doctor-001",
+      "doctor_name": "Dr. Anagya Rao",
+      "department": "General Medicine",
+      "patient_reference": "FICTIONAL TRAINING PATIENT",
+      "medication": null,
+      "dosage_instruction": null,
+      "diagnosis_or_impression": null,
+      "image_path": "prescription_images/demo_prescription_01_general_medicine.png"
+    },
+    {
+      "id": "MF-RX-002",
+      "doctor_id": "demo-doctor-002",
+      "doctor_name": "Dr. Rahul Sharma",
+      "department": "Paediatrics",
+      "patient_reference": "FICTIONAL TRAINING PATIENT",
+      "medication": null,
+      "dosage_instruction": null,
+      "diagnosis_or_impression": null,
+      "image_path": "prescription_images/demo_prescription_02_paediatrics.png"
+    },
+    {
+      "id": "MF-RX-003",
+      "doctor_id": "demo-doctor-003",
+      "doctor_name": "Dr. Neha Kulkarni",
+      "department": "Dermatology",
+      "patient_reference": "FICTIONAL TRAINING PATIENT",
+      "medication": null,
+      "dosage_instruction": null,
+      "diagnosis_or_impression": null,
+      "image_path": "prescription_images/demo_prescription_03_dermatology.png"
+    },
+    {
+      "id": "MF-RX-004",
+      "doctor_id": "demo-doctor-004",
+      "doctor_name": "Dr. Aditi Menon",
+      "department": "Ophthalmology",
+      "patient_reference": "FICTIONAL TRAINING PATIENT",
+      "medication": null,
+      "dosage_instruction": null,
+      "diagnosis_or_impression": null,
+      "image_path": "prescription_images/demo_prescription_04_ophthalmology.png"
+    },
+    {
+      "id": "MF-RX-005",
+      "doctor_id": "demo-doctor-005",
+      "doctor_name": "Dr. Kabir Rao",
+      "department": "Cardiology",
+      "patient_reference": "FICTIONAL TRAINING PATIENT",
+      "medication": null,
+      "dosage_instruction": null,
+      "diagnosis_or_impression": null,
+      "image_path": "prescription_images/demo_prescription_05_cardiology.png"
+    }
+  ],
+  "reports": [
+    {
+      "id": "MF-RPT-GENERAL_MEDICINE-001",
+      "department": "General Medicine",
+      "report_type": "Outpatient consultation report",
+      "status": "sample-not-clinically-verified",
+      "patient_reference": "FICTIONAL TRAINING PATIENT",
+      "findings": null,
+      "diagnosis_or_impression": null,
+      "pdf_path": "department_reports/demo_report_general_medicine.pdf"
+    },
+    {
+      "id": "MF-RPT-PAEDIATRICS-001",
+      "department": "Paediatrics",
+      "report_type": "Paediatric outpatient report",
+      "status": "sample-not-clinically-verified",
+      "patient_reference": "FICTIONAL TRAINING PATIENT",
+      "findings": null,
+      "diagnosis_or_impression": null,
+      "pdf_path": "department_reports/demo_report_paediatrics.pdf"
+    },
+    {
+      "id": "MF-RPT-EMERGENCY_CRITICAL_CARE-001",
+      "department": "Emergency / Critical Care",
+      "report_type": "Emergency assessment report",
+      "status": "sample-not-clinically-verified",
+      "patient_reference": "FICTIONAL TRAINING PATIENT",
+      "findings": null,
+      "diagnosis_or_impression": null,
+      "pdf_path": "department_reports/demo_report_emergency_critical_care.pdf"
+    },
+    {
+      "id": "MF-RPT-DERMATOLOGY-001",
+      "department": "Dermatology",
+      "report_type": "Dermatology consultation report",
+      "status": "sample-not-clinically-verified",
+      "patient_reference": "FICTIONAL TRAINING PATIENT",
+      "findings": null,
+      "diagnosis_or_impression": null,
+      "pdf_path": "department_reports/demo_report_dermatology.pdf"
+    },
+    {
+      "id": "MF-RPT-OPHTHALMOLOGY-001",
+      "department": "Ophthalmology",
+      "report_type": "Eye clinic assessment report",
+      "status": "sample-not-clinically-verified",
+      "patient_reference": "FICTIONAL TRAINING PATIENT",
+      "findings": null,
+      "diagnosis_or_impression": null,
+      "pdf_path": "department_reports/demo_report_ophthalmology.pdf"
+    },
+    {
+      "id": "MF-RPT-CARDIOLOGY-001",
+      "department": "Cardiology",
+      "report_type": "Cardiology assessment report",
+      "status": "sample-not-clinically-verified",
+      "patient_reference": "FICTIONAL TRAINING PATIENT",
+      "findings": null,
+      "diagnosis_or_impression": null,
+      "pdf_path": "department_reports/demo_report_cardiology.pdf"
+    },
+    {
+      "id": "MF-RPT-ORTHOPAEDICS-001",
+      "department": "Orthopaedics",
+      "report_type": "Musculoskeletal assessment report",
+      "status": "sample-not-clinically-verified",
+      "patient_reference": "FICTIONAL TRAINING PATIENT",
+      "findings": null,
+      "diagnosis_or_impression": null,
+      "pdf_path": "department_reports/demo_report_orthopaedics.pdf"
+    },
+    {
+      "id": "MF-RPT-PSYCHIATRY-001",
+      "department": "Psychiatry",
+      "report_type": "Mental health consultation report",
+      "status": "sample-not-clinically-verified",
+      "patient_reference": "FICTIONAL TRAINING PATIENT",
+      "findings": null,
+      "diagnosis_or_impression": null,
+      "pdf_path": "department_reports/demo_report_psychiatry.pdf"
+    }
+  ]
+}
